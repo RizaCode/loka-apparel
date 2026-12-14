@@ -39,10 +39,37 @@ function showAdminView(viewName, updateHistory = false) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+const sidebarToggle = document.getElementById('sidebarToggle');
+const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+function isMobileSidebar() {
+    return window.matchMedia('(max-width: 768px)').matches;
+}
+
+function setSidebarOpen(isOpen) {
+    const mobile = isMobileSidebar();
+    document.body.classList.toggle('sidebar-open', mobile && isOpen);
+    document.body.classList.toggle('sidebar-collapsed', !mobile && !isOpen);
+    sidebarOverlay.hidden = !mobile || !isOpen;
+    sidebarToggle.setAttribute('aria-expanded', String(isOpen));
+    sidebarToggle.setAttribute('aria-label', isOpen ? 'Tutup menu' : 'Buka menu');
+}
+
+sidebarToggle.addEventListener('click', () => {
+    setSidebarOpen(sidebarToggle.getAttribute('aria-expanded') !== 'true');
+});
+sidebarOverlay.addEventListener('click', () => setSidebarOpen(false));
+window.addEventListener('resize', () => setSidebarOpen(!isMobileSidebar()));
+window.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && isMobileSidebar()) setSidebarOpen(false);
+});
+setSidebarOpen(!isMobileSidebar());
+
 document.querySelectorAll('[data-admin-nav]').forEach(link => {
     link.addEventListener('click', event => {
         event.preventDefault();
         showAdminView(link.dataset.adminNav, true);
+        if (isMobileSidebar()) setSidebarOpen(false);
     });
 });
 

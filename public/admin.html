@@ -11,34 +11,41 @@
     <link rel="stylesheet" href="admin.css">
 </head>
 <body>
-    <aside class="sidebar">
-        <div class="brand">LOKA APPAREL</div>
-        <nav>
-            <a href="#dashboard" class="active" data-admin-nav="dashboard" aria-current="page">Dashboard</a>
-            <a href="#products" data-admin-nav="products">Manajemen Produk</a>
-            <a href="#orders" data-admin-nav="orders">Pesanan</a>
-            <a href="index.html">Lihat Toko</a>
-        </nav>
-    </aside>
+    <div class="admin-layout">
+        <aside class="admin-sidebar" id="adminSidebar">
+            <a class="admin-brand" href="/admin">LOKA APPAREL</a>
+            <nav class="admin-nav" aria-label="Navigasi admin">
+                <a href="#dashboard" class="active" data-admin-nav="dashboard" aria-current="page">Dashboard</a>
+                <a href="#products" data-admin-nav="products">Manajemen Produk</a>
+                <a href="#orders" data-admin-nav="orders">Pesanan</a>
+                <a href="index.html">Lihat Toko</a>
+            </nav>
+        </aside>
 
-    <main class="main-content">   
-        <header class="topbar">
-            <div>
-                <h1 id="pageTitle">Dashboard</h1>
-                <p id="pageSubtitle">Ringkasan bisnis Loka Apparel</p>
-            </div>
-            <div class="admin-profile">
-                <div>
-                    <strong id="adminName">Memuat...</strong> 
-                    <span>(Admin)</span> <br>
-                    <small id="adminEmail"></small>
+        <div class="admin-main">
+            <header class="admin-header">
+                <button type="button" class="sidebar-toggle" id="sidebarToggle"
+                    aria-label="Buka menu" aria-controls="adminSidebar" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <div class="admin-header-current">
+                    <h1 id="pageTitle">Dashboard</h1>
+                    <p id="pageSubtitle">Ringkasan bisnis Loka Apparel</p>
                 </div>
-                <br>
-                <button type="button" id="logoutBtn">Logout</button>
-            </div>
-        </header>
+                <div class="admin-header-account">
+                    <div class="admin-account-info">
+                        <strong id="adminName">Memuat...</strong>
+                        <span>Admin</span>
+                        <small id="adminEmail"></small>
+                    </div>
+                    <button type="button" id="logoutBtn">Logout</button>
+                </div>
+            </header>
 
-        <section id="dashboard" data-admin-view="dashboard">
+            <main class="main-content">
+                <section id="dashboard" data-admin-view="dashboard">
             <h2>Ringkasan Bisnis</h2>
             <div id="statsContainer" class="stats-grid">
                 <div class="stat-card">Memuat statistik...</div>
@@ -53,9 +60,9 @@
                     <ol id="topProducts" class="top-products"><li>Memuat data...</li></ol>
                 </article>
             </div>
-        </section>
+                </section>
 
-        <section id="products" data-admin-view="products" hidden>
+                <section id="products" data-admin-view="products" hidden>
             <h2>Manajemen Produk</h2>
 
             <div class="product-toolbar">
@@ -96,9 +103,9 @@
                     </tbody>
                 </table>
             </div>
-        </section>
+                </section>
 
-        <section id="orders" data-admin-view="orders" hidden>
+                <section id="orders" data-admin-view="orders" hidden>
             <h2>Manajemen Pesanan</h2>
             <div class="order-toolbar">
                 <input type="search" id="searchOrder" placeholder="Cari kode pesanan atau customer...">
@@ -136,8 +143,12 @@
                     </tbody>
                 </table>
             </div>
-        </section>
-    </main>
+                </section>
+            </main>
+        </div>
+    </div>
+    <button class="sidebar-overlay" id="sidebarOverlay" type="button"
+        aria-label="Tutup menu" hidden></button>
 
     <script src="admin.js"></script>
     <script src="products.js"></script>
