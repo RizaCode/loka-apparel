@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Loka Apparel — pakaian kasual lokal yang nyaman dan modern.">
+<meta name="theme-color" content="#fbfcf9">
+<title>Loka Apparel — Everyday Fashion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="announcement">Gratis ongkir untuk pembelian di atas Rp750.000</div>
+
+<!-- HEADER -->
+<header>
+    <nav class="container">
+        <a class="logo" href="#home">LOKA APPAREL</a>
+        <div class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#shop">Shop</a>
+            <a href="#categories">Collections</a>
+            <a href="#footer">About</a>
+        </div>
+        <div class="nav-actions">
+            <button class="icon-btn" id="searchTrigger" type="button" aria-label="Cari produk">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            </button>
+            <button class="icon-btn cart-trigger" type="button" aria-label="Keranjang">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h2l2.4 9.2a2 2 0 0 0 2 1.5h7.8a2 2 0 0 0 1.9-1.4L21 8H7"/><circle cx="10" cy="19" r="1"/><circle cx="18" cy="19" r="1"/></svg>
+                <span class="cart-count">0</span>
+            </button>
+            <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="navLinks">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="container hero-inner">
+            <div class="hero-copy">
+                <div class="eyebrow">New Collection · Everyday Essentials</div>
+                <h1>Comfort meets<br>style, every day.</h1>
+                <p>Temukan pakaian kasual yang dirancang untuk menemani ritme harimu — nyaman, simpel, dan tetap relevan.</p>
+                <a href="#shop" class="primary-btn">Belanja Sekarang</a>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1100&q=85" alt="Wanita mengenakan busana kasual">
+                <div class="hero-badge">The Everyday<br>Essential</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section id="categories">
+        <div class="container">
+            <div class="section-head">
+                <h2>Belanja berdasarkan kategori</h2>
+                <a class="text-link" href="#shop">Lihat semua</a>
+            </div>
+            <div class="category-grid">
+                <a class="category-card" href="#shop" data-category-link="Wanita"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=600&q=80" alt="Koleksi wanita"><span>Wanita</span></a>
+                <a class="category-card" href="#shop" data-category-link="Pria"><img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=600&q=80" alt="Koleksi pria"><span>Pria</span></a>
+                <a class="category-card" href="#shop" data-category-link="Atasan"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQv1ABeEVWctBVnYPDxZTkuR0W2n-7BF7wHbWpdgHSBVQ&amp;auto=format&fit=crop&w=600&q=80" alt="Koleksi atasan"><span>Atasan</span></a>
+                <a class="category-card" href="#shop" data-category-link="Aksesoris"><img src="https://images.unsplash.com/photo-1559563458-527698bf5295?auto=format&fit=crop&w=600&q=80" alt="Koleksi aksesoris"><span>Aksesoris</span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCT CATALOG -->
+    <section class="shop" id="shop">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <div class="eyebrow">Pilihan terbaik</div>
+                    <h2>Produk Unggulan</h2>
+                </div>
+            </div>
+            <div class="toolbar">
+                <div class="search-wrap">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+                    <input id="search" type="search" placeholder="Cari produk..." aria-label="Cari produk">
+                </div>
+                <select id="categoryFilter" aria-label="Filter kategori">
+                    <option value="Semua">Semua kategori</option>
+                    <option value="Wanita">Wanita</option>
+                    <option value="Pria">Pria</option>
+                    <option value="Atasan">Atasan</option>
+                    <option value="Aksesoris">Aksesoris</option>
+                </select>
+                <select id="sort" aria-label="Urutkan produk">
+                    <option value="default">Urutkan</option>
+                    <option value="low">Harga terendah</option>
+                    <option value="high">Harga tertinggi</option>
+                </select>
+            </div>
+            <div class="product-grid" id="productGrid"></div>
+        </div>
+    </section>
+</main>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay">
+    <aside class="cart-panel" role="dialog" aria-modal="true" aria-label="Keranjang belanja">
+        <div class="cart-head">
+            <h3>Keranjang Belanja</h3>
+            <button class="icon-btn close-cart" type="button" aria-label="Tutup keranjang">×</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="subtotal"><span>Subtotal</span><span id="subtotal">Rp0</span></div>
+            <button class="primary-btn" id="checkoutBtn" type="button">Lanjut ke Checkout</button>
+        </div>
+    </aside>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="checkout-modal" id="checkoutModal">
+    <div class="checkout-box" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+        <div class="checkout-top">
+            <h2 id="checkoutTitle">Checkout</h2>
+            <button class="icon-btn close-checkout" type="button" aria-label="Tutup checkout">×</button>
+        </div>
+        <div class="checkout-grid">
+            <form id="checkoutForm">
+                <div class="form-grid">
+                    <label>Nama lengkap
+                        <input name="name" type="text" autocomplete="name" required>
+                    </label>
+                    <label>Nomor telepon
+                        <input name="phone" type="tel" autocomplete="tel" required>
+                    </label>
+                    <label class="full">Alamat email
+                        <input name="email" type="email" autocomplete="email" required>
+                    </label>
+                    <label class="full">Alamat lengkap
+                        <textarea name="address" autocomplete="street-address" required></textarea>
+                    </label>
+                    <fieldset class="payment-methods full" aria-describedby="paymentMethodNote">
+                        <legend>Metode pembayaran</legend>
+                        <div class="payment-method-grid">
+                            <label class="payment-method-card">
+                                <input type="radio" name="payment_method" value="bank_transfer" checked required>
+                                <span class="payment-method-content">
+                                    <span class="payment-method-top">
+                                        <svg class="payment-method-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 9h18M5 9v9m4-9v9m6-9v9m4-9v9M3 21h18M12 3 3 7v2h18V7l-9-4Z"/></svg>
+                                        <svg class="payment-method-check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="m6 10 2.5 2.5L14 7" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                    </span>
+                                    <strong>Transfer Bank</strong>
+                                    <small>Transfer melalui rekening bank</small>
+                                </span>
+                            </label>
+                            <label class="payment-method-card">
+                                <input type="radio" name="payment_method" value="e_wallet" required>
+                                <span class="payment-method-content">
+                                    <span class="payment-method-top">
+                                        <svg class="payment-method-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 6h6M10 18h4"/></svg>
+                                        <svg class="payment-method-check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="m6 10 2.5 2.5L14 7" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                    </span>
+                                    <strong>Dompet Digital</strong>
+                                    <small>Pembayaran dengan e-wallet</small>
+                                </span>
+                            </label>
+                            <label class="payment-method-card">
+                                <input type="radio" name="payment_method" value="cash_on_delivery" required>
+                                <span class="payment-method-content">
+                                    <span class="payment-method-top">
+                                        <svg class="payment-method-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 7h11v11H3zM14 11h4l3 3v4h-7z"/><circle cx="7.5" cy="19" r="1.5"/><circle cx="17.5" cy="19" r="1.5"/></svg>
+                                        <svg class="payment-method-check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="m6 10 2.5 2.5L14 7" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                    </span>
+                                    <strong>Bayar di Tempat</strong>
+                                    <small>Bayar saat pesanan diterima</small>
+                                </span>
+                            </label>
+                        </div>
+                        <p id="paymentMethodNote" class="payment-method-note">Pilihan pembayaran akan disimpan bersama pesanan.</p>
+                    </fieldset>
+                </div>
+                <button class="primary-btn checkout-submit" type="submit">Buat Pesanan</button>
+            </form>
+            <aside class="summary">
+                <h4>Ringkasan Pesanan</h4>
+                <div id="summaryItems"></div>
+                <div class="summary-line payment-summary"><span>Metode pembayaran</span><strong id="paymentMethodSummary">Transfer Bank</strong></div>
+                <div class="summary-line summary-total"><span>Total</span><span id="summaryTotal">Rp0</span></div>
+            </aside>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- FOOTER -->
+<footer id="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="logo" style="color:white">LOKA APPAREL</div>
+                <p>Pakaian kasual lokal yang nyaman dipakai untuk setiap cerita harianmu.</p>
+            </div>
+            <div>
+                <h4>Shop</h4>
+                <a href="#shop">Wanita</a>
+                <a href="#shop">Pria</a>
+                <a href="#shop">Aksesoris</a>
+            </div>
+            <div>
+                <h4>Informasi</h4>
+                <a href="#footer">Tentang Kami</a>
+                <a href="#footer">Pengiriman</a>
+                <a href="#footer">Pengembalian</a>
+            </div>
+            <div>
+                <h4>Bantuan</h4>
+                <a href="#footer">Kontak</a>
+                <a href="#footer">FAQ</a>
+                <a href="#footer">Ukuran</a>
+            </div>
+        </div>
+        <div class="copyright">© <span id="year"></span> Loka Apparel. All rights reserved.</div>
+    </div>
+</footer>
+<script src="script.js" defer></script>
+</body>
+</html>

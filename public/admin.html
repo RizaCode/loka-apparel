@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Admin Dashboard | Loka Apparel</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand">LOKA APPAREL</div>
+        <nav>
+            <a href="#dashboard" class="active" data-admin-nav="dashboard" aria-current="page">Dashboard</a>
+            <a href="#products" data-admin-nav="products">Manajemen Produk</a>
+            <a href="#orders" data-admin-nav="orders">Pesanan</a>
+            <a href="index.html">Lihat Toko</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">   
+        <header class="topbar">
+            <div>
+                <h1 id="pageTitle">Dashboard</h1>
+                <p id="pageSubtitle">Ringkasan bisnis Loka Apparel</p>
+            </div>
+            <div class="admin-profile">
+                <div>
+                    <strong id="adminName">Memuat...</strong> 
+                    <span>(Admin)</span> <br>
+                    <small id="adminEmail"></small>
+                </div>
+                <br>
+                <button type="button" id="logoutBtn">Logout</button>
+            </div>
+        </header>
+
+        <section id="dashboard" data-admin-view="dashboard">
+            <h2>Ringkasan Bisnis</h2>
+            <div id="statsContainer" class="stats-grid">
+                <div class="stat-card">Memuat statistik...</div>
+            </div>
+            <div class="analytics-grid">
+                <article class="analytics-card">
+                    <h3>Penjualan 12 Bulan Terakhir</h3>
+                    <div id="salesChart" class="sales-chart" aria-live="polite">Memuat grafik...</div>
+                </article>
+                <article class="analytics-card">
+                    <h3>Produk Terlaris</h3>
+                    <ol id="topProducts" class="top-products"><li>Memuat data...</li></ol>
+                </article>
+            </div>
+        </section>
+
+        <section id="products" data-admin-view="products" hidden>
+            <h2>Manajemen Produk</h2>
+
+            <div class="product-toolbar">
+                <input type="search" id="searchProduct"
+                    placeholder="Cari nama produk...">
+
+                <select id="filterCategory">
+                    <option value="">Semua Kategori</option>
+                    <option value="Atasan">Atasan</option>
+                    <option value="Pria">Pria</option>
+                    <option value="Wanita">Wanita</option>
+                    <option value="Aksesoris">Aksesoris</option>
+                </select>
+
+                <button type="button" id="addProductBtn">
+                    + Tambah Produk
+                </button>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Gambar</th>
+                            <th>Nama Produk</th>
+                            <th>Kategori</th>
+                            <th>Harga</th>
+                            <th>Stok</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsTable">
+                        <tr>
+                            <td colspan="6" class="empty">
+                                Memuat produk...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="orders" data-admin-view="orders" hidden>
+            <h2>Manajemen Pesanan</h2>
+            <div class="order-toolbar">
+                <input type="search" id="searchOrder" placeholder="Cari kode pesanan atau customer...">
+                <select id="filterStatus">
+                    <option value="">Semua Status</option>
+                    <option value="pending">Pending</option>
+                    <option value="processing">Processing</option>
+                    <option value="shipped">Shipped</option>
+                    <option value="completed">Completed</option>
+                    <option value="cancelled">Cancelled</option>
+                </select>
+                <select id="filterPayment">
+                    <option value="">Semua Pembayaran</option>
+                    <option value="unpaid">Belum dibayar</option>
+                    <option value="paid">Dibayar</option>
+                    <option value="partially_refunded">Refund sebagian</option>
+                    <option value="refunded">Dikembalikan</option>
+                </select>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Kode Pesanan</th>
+                            <th>Customer</th>
+                            <th>Total</th>
+                            <th>Tanggal</th>
+                            <th>Status</th>
+                            <th>Pembayaran</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersTable">
+                        <tr><td colspan="7" class="empty">Memuat pesanan...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="admin.js"></script>
+    <script src="products.js"></script>
+</body>
+</html>
